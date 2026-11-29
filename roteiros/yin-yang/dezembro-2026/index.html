@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171714">
+<title>ESPAÇO YINYANG — Entrega de Roteiros · Dezembro 2026</title>
+<link rel="stylesheet" href="/roteiros/style.css">
+<style>
+.copy-teleprompter{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border:1px solid #171714;
+  background:#171714;
+  color:#fff;
+  border-radius:999px;
+  padding:11px 16px;
+  font:700 12px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.02em;
+  cursor:pointer;
+}
+.copy-teleprompter:hover{opacity:.9}
+.copy-teleprompter.copied{background:#35533d;border-color:#35533d}
+.copy-note{
+  display:inline-block;
+  margin-left:10px;
+  color:#77756f;
+  font-size:12px;
+}
+@media(max-width:760px){
+  .copy-teleprompter{width:100%}
+  .copy-note{display:block;margin:8px 0 0}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="hero">
+<div class="ey">ESPAÇO YINYANG · APROVAÇÃO DE ROTEIROS</div>
+<h1>Novo ciclo<br>Dezembro 2026</h1>
+<p>12 Reels construídos a partir de situações reconhecíveis da vida real. A estratégia prioriza identificação imediata, desenvolvimento curto e uma virada psicológica que aprofunda a experiência sem transformar o vídeo em aula.</p>
+<div class="stats">
+<div class="stat"><small>Conteúdos</small><b>12 Reels</b></div>
+<div class="stat"><small>Duração</small><b>30–45s</b></div>
+<div class="stat"><small>Objetivo</small><b>Identificação + alcance</b></div>
+</div>
+</section>
+
+<section class="intro">
+<div class="toprow">
+<div>
+<div class="ey" style="color:#77756f">COMO REVISAR</div>
+<h2>Um ciclo inteiro focado em reconhecimento.</h2>
+<p style="color:#77756f;max-width:760px;line-height:1.55">Abra cada roteiro para revisar. O botão <b>Copiar para teleprompter</b> copia somente a fala do Delilton, sem título, duração ou informações de produção.</p>
+</div>
+<div class="prog">
+<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:8px"><span>Progresso</span><span id="pl">0/12</span></div>
+<div class="progress"><span id="pf"></span></div>
+</div>
+</div>
+</section>
+
+<section class="nav" id="nav"></section>
+<div class="footer">ESPAÇO YINYANG × NORTHE · Apresentação de roteiro</div>
+</main>
+
+<script src="./data.js"></script>
+<script src="/roteiros/app.js"></script>
+<script src="./teleprompter.js"></script>
+</body>
+</html>
