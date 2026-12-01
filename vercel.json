@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/abc/:path*",
+      "destination": "https://project-jq9vf.vercel.app/abc/:path*"
+    }
+  ]
+}
