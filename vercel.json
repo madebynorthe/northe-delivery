@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/abc/:album/",
+      "destination": "https://project-jq9vf.vercel.app/api/index?album=:album&kind=page"
+    },
+    {
       "source": "/abc/:path*",
       "destination": "https://project-jq9vf.vercel.app/abc/:path*"
     }
