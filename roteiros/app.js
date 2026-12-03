@@ -65,7 +65,10 @@
         </div>
 
         <div style="margin-top:24px">
-          <div class="ey" style="color:#77756f">${escapeHtml(script.bodyLabel || 'ROTEIRO PRINCIPAL')}</div>
+          <div class="script-toolbar">
+            <div class="ey" style="color:#77756f">${escapeHtml(script.bodyLabel || 'ROTEIRO PRINCIPAL')}</div>
+            <button type="button" class="copy-script" data-copy-script aria-label="Copiar apenas o texto falado para o teleprompter">⧉ Copiar para teleprompter</button>
+          </div>
           <div class="script" style="margin-top:10px">${escapeHtml(script.text)}</div>
         </div>
 
@@ -164,11 +167,54 @@
     mountPanel(id, false);
   }
 
+  async function copyPlainScript(text) {
+    const cleanText = String(text || '').replace(/\r\n/g, '\n').trim();
+    if (!cleanText) return false;
+
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(cleanText);
+        return true;
+      }
+    } catch (_) {
+      // Fall back to legacy copying on browsers without clipboard permission.
+    }
+
+    const helper = document.createElement('textarea');
+    helper.value = cleanText;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.left = '-9999px';
+    helper.style.top = '0';
+    document.body.appendChild(helper);
+    helper.focus();
+    helper.select();
+    helper.setSelectionRange(0, helper.value.length);
+
+    let success = false;
+    try {
+      success = document.execCommand('copy');
+    } catch (_) {
+      success = false;
+    } finally {
+      helper.remove();
+    }
+    return success;
+  }
+
   function bindPanel(script) {
     const panel = nav.querySelector('#panel');
     if (!panel) return;
 
     const textarea = panel.querySelector('textarea');
+    const copyButton = panel.querySelector('[data-copy-script]');
+    copyButton?.addEventListener('click', async () => {
+      copyButton.disabled = true;
+      const copied = await copyPlainScript(script.text);
+      copyButton.textContent = copied ? '✓ Roteiro copiado!' : 'Não foi possível copiar. Tente novamente.';
+      copyButton.classList.toggle('copied', copied);
+      copyButton.disabled = false;
+    });
 
     panel.querySelectorAll('[data-a]').forEach((button) => {
       button.onclick = () => {
