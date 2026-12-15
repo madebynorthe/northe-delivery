@@ -161,6 +161,7 @@ main{padding:10px 0 140px}
 /* ---------- pílula flutuante ---------- */
 .pill{position:fixed;left:50%;bottom:calc(16px + var(--safe-b));transform:translate(-50%,140%);z-index:40;display:flex;align-items:center;gap:12px;background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;cursor:pointer;box-shadow:0 14px 36px rgba(0,0,0,.28);transition:transform .6s var(--spring)}
 .pill.show{transform:translate(-50%,0)}
+body.vplaying .pill.show{transform:translate(-50%,140%)}
 .pill svg{flex:none}
 .pill .pt{font-weight:800;font-size:15px;white-space:nowrap}
 .pill .ps{font-size:12px;opacity:.65;font-weight:600;white-space:nowrap}
@@ -366,8 +367,8 @@ function montarPlayer(el, ep, i){
   v.onclick=()=>{toggle(); const f=$(".flash",p); f.innerHTML=v.paused?'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="#fff"/></svg>':'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg>'; f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");};
   $(".pp",p).onclick=toggle;
   const q=s=>$(s,p)||document.createElement("i");
-  v.addEventListener("play",()=>{p.classList.add("playing");p.classList.remove("paused");q(".pp").innerHTML=icPause;idle();});
-  v.addEventListener("pause",()=>{p.classList.remove("playing");p.classList.add("paused");q(".pp").innerHTML=icPlay;p.classList.remove("idle");});
+  v.addEventListener("play",()=>{p.classList.add("playing");p.classList.remove("paused");q(".pp").innerHTML=icPause;idle();document.body.classList.add("vplaying");});
+  v.addEventListener("pause",()=>{p.classList.remove("playing");p.classList.add("paused");q(".pp").innerHTML=icPlay;p.classList.remove("idle");if(!atual||atual.paused)document.body.classList.remove("vplaying");});
   v.addEventListener("waiting",()=>p.classList.add("waiting"));
   ["playing","canplay","seeked"].forEach(e=>v.addEventListener(e,()=>p.classList.remove("waiting")));
   v.addEventListener("timeupdate",()=>{pg.style.width=(v.currentTime/v.duration*100||0)+"%";t.textContent=`${fmt(v.currentTime)} / ${fmt(v.duration)}`;});
