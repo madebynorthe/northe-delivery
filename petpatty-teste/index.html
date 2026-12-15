@@ -125,7 +125,8 @@ main{padding:10px 0 140px}
 .tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 0;font-weight:700;font-size:15px;cursor:pointer;border-radius:999px;transition:color .3s}
 .tabs .ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--branco);border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.08);transition:transform .45s var(--spring)}
 .tabs[data-t="leg"] .ind{transform:translateX(100%)}
-.panes{position:relative;overflow:hidden;border-radius:22px}
+.panes{position:relative;overflow:hidden;border-radius:22px;transition:height .5s var(--ease)}
+.pane-track{align-items:flex-start}
 .pane-track{display:flex;transition:transform .55s var(--ease)}
 .panes[data-t="leg"] .pane-track{transform:translateX(-100%)}
 .pane{flex:0 0 100%;min-width:0}
@@ -195,12 +196,12 @@ textarea:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 4px rgb
 .idx .st{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--areia);white-space:nowrap}
 .idx .st.ok{background:var(--verde);color:#fff}.idx .st.aj{background:var(--laranja);color:#fff}
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;pointer-events:none}
-.lb img{max-height:88svh;max-width:92vw;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.7) rotate(-3deg);opacity:0;transition:transform .5s var(--spring),opacity .3s}
-.lb.on{pointer-events:auto;cursor:zoom-out}
-.lb.on img{transform:none;opacity:1}
-.lb .x{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;opacity:0;transition:.3s}
-.lb.on .x{opacity:1}
+.lbox{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;pointer-events:none}
+.lbox img{max-height:88svh;max-width:92vw;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.7) rotate(-3deg);opacity:0;transition:transform .5s var(--spring),opacity .3s}
+.lbox.on{pointer-events:auto;cursor:zoom-out}
+.lbox.on img{transform:none;opacity:1}
+.lbox .x{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;opacity:0;transition:.3s}
+.lbox.on .x{opacity:1}
 
 /* toast */
 .toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));z-index:100;transform:translate(-50%,-160%);background:var(--branco);color:var(--tinta);border-radius:18px;padding:12px 18px 12px 12px;display:flex;align-items:center;gap:12px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.18);transition:transform .55s var(--spring);max-width:92vw}
@@ -232,7 +233,8 @@ footer{text-align:center;color:var(--suave);font-size:13px;padding:10px 20px 40p
   .ep-side .tabs{display:grid;margin-left:auto;margin-right:auto}
   .ep-side .tabwrap{text-align:center}
   .capa-thumb{width:110px}
-  .btn{padding:18px 16px}
+  .btn{padding:18px 16px;white-space:nowrap}
+  .hide-sm{display:none}
 }
 @media (min-width:821px){
   .sheet{left:50%;right:auto;bottom:50%;width:520px;border-radius:28px;transform:translate(-50%,60%) scale(.9);opacity:0;transition:transform .5s var(--spring),opacity .3s;padding-bottom:26px}
@@ -312,7 +314,7 @@ footer{text-align:center;color:var(--suave);font-size:13px;padding:10px 20px 40p
 </div>
 
 <!-- lightbox -->
-<div class="lb" id="lb"><button class="x" aria-label="Fechar">✕</button><img alt="Capa em tamanho grande"></div>
+<div class="lbox" id="lb"><button class="x" aria-label="Fechar">✕</button><img alt="Capa em tamanho grande"></div>
 
 <div class="toast" id="toast"><span class="ic" id="toastIc">♡</span><span id="toastTx"></span></div>
 
@@ -434,7 +436,7 @@ function card(ep,i){
         <div class="pane"><div class="leg-card"><div class="txt">${esc(ep.legenda)}</div><div class="bar"><button class="link-btn copy">Copiar legenda</button></div></div></div>
       </div></div>
       <div class="decide rv d3">
-        <button class="btn ok"><span class="sp"></span><span class="lb">✓ Aprovar episódio</span></button>
+        <button class="btn ok"><span class="sp"></span><span class="lb">✓ Aprovar<span class="hide-sm"> episódio</span></span></button>
         <button class="btn aj"><span class="lb">✎ Pedir ajuste</span></button>
       </div>
       <div class="done"></div>
@@ -442,10 +444,13 @@ function card(ep,i){
   </div>`;
   montarPlayer(el,ep,i);
   const tabs=$(".tabs",el), panes=$(".panes",el);
-  tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{tabs.dataset.t=panes.dataset.t=b.dataset.t;});
+  const ajusta=()=>{const pn=panes.querySelectorAll(".pane")[panes.dataset.t==="leg"?1:0]; panes.style.height=pn.offsetHeight+"px";};
+  const setT=k=>{tabs.dataset.t=panes.dataset.t=k; ajusta();};
+  requestAnimationFrame(ajusta); addEventListener("resize",ajusta);
+  tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>setT(b.dataset.t));
   // swipe entre capa e legenda
   let sx=null; panes.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
-  panes.addEventListener("touchend",e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){tabs.dataset.t=panes.dataset.t=d<0?"leg":"capa";}sx=null;});
+  panes.addEventListener("touchend",e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){setT(d<0?"leg":"capa");}sx=null;});
   const abrir=()=>lightbox(thumb(c,1600));
   $(".capa-thumb",el).onclick=abrir; $(".abre",el).onclick=abrir;
   $(".copy",el).onclick=async e=>{try{await navigator.clipboard.writeText(ep.legenda);e.target.textContent="Copiada ✓";setTimeout(()=>e.target.textContent="Copiar legenda",1800)}catch{toast("Não deu para copiar","!")}};
