@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrega · Pet Patty · Dica da Patty</title>
+<link rel="icon" href="/petpatty-teste/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --laranja:#FF6A2B; --amarelo:#FFD54A; --azul:#9CC8F5; --verde:#0F3B2A; --creme:#F6F1E7;
+  --tinta:#1B1B1B; --suave:#5d5a54; --linha:#e6dfd1; --branco:#fffdf8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* topo */
+header{position:relative;overflow:hidden;padding:36px 0 28px}
+header .blob1{position:absolute;right:-80px;top:-90px;width:320px;height:240px;background:var(--amarelo);border-radius:58% 42% 55% 45%/55% 50% 50% 45%;z-index:0}
+header .blob2{position:absolute;left:-120px;bottom:-140px;width:280px;height:240px;background:var(--laranja);border-radius:50% 50% 45% 55%;opacity:.9;z-index:0}
+.top{position:relative;z-index:1;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.top img{height:84px}
+.top .tit{flex:1;min-width:240px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--suave)}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(36px,6vw,60px);line-height:1;margin:6px 0 4px;letter-spacing:.01em}
+h1 span{background:linear-gradient(transparent 62%,var(--amarelo) 62%)}
+.sub{font-family:Caveat,cursive;font-size:24px;color:var(--laranja)}
+.como{position:relative;z-index:1;margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:var(--branco);border:1.5px solid var(--linha);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
+.pill b{color:var(--laranja)}
+
+/* barra de progresso fixa */
+.status{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--linha)}
+.status .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:160px;height:12px;background:var(--branco);border:1.5px solid var(--linha);border-radius:99px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transition:width .4s}
+.bar .ok{background:var(--verde)} .bar .aj{background:var(--laranja)}
+.status .cnt{font-weight:600;font-size:14px;white-space:nowrap}
+.status .leg{display:flex;gap:14px;font-size:13px;color:var(--suave)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:13px;color:var(--tinta);background:var(--branco);border:1.5px solid var(--linha)}
+.nav a.ok{background:var(--verde);color:#fff;border-color:var(--verde)}
+.nav a.aj{background:var(--laranja);color:#fff;border-color:var(--laranja)}
+
+/* episódios */
+main{padding:28px 0 60px}
+.ep{background:var(--branco);border:1.5px solid var(--linha);border-radius:24px;padding:22px;margin-bottom:26px;scroll-margin-top:80px;position:relative}
+.ep.ok{border-color:var(--verde);box-shadow:0 0 0 3px rgba(15,59,42,.12)}
+.ep.aj{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(255,106,43,.15)}
+.ephead{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.num{font-family:Anton,sans-serif;font-size:15px;background:var(--tinta);color:#fff;border-radius:8px;padding:3px 10px;letter-spacing:.04em}
+.ephead h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0;flex:1;min-width:200px}
+.tag{font-size:13px;font-weight:700;border-radius:99px;padding:5px 12px;display:none}
+.ep.ok .tag.t-ok{display:inline-block;background:var(--verde);color:#fff}
+.ep.aj .tag.t-aj{display:inline-block;background:var(--laranja);color:#fff}
+
+.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,220px) minmax(0,1fr);gap:22px;align-items:start}
+.lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--suave);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.media{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;position:relative}
+.media iframe{width:100%;height:100%;border:0;display:block}
+.poster{position:absolute;inset:0;cursor:pointer;border:0;padding:0;background:#111;width:100%}
+.poster img{width:100%;height:100%;object-fit:cover;opacity:.55;display:block}
+.poster .play{position:absolute;inset:0;display:grid;place-items:center}
+.poster .play span{width:74px;height:74px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .15s}
+.poster:hover .play span{transform:scale(1.07)}
+.poster .play svg{margin-left:5px}
+.poster small{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#fff;font-weight:600;font-size:13px}
+.capa{aspect-ratio:9/16;border-radius:16px;overflow:hidden;display:block;border:1.5px solid var(--linha)}
+.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.dl{display:inline-block;margin-top:8px;font-size:13px;color:var(--suave)}
+
+.legenda{background:var(--creme);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;white-space:pre-line;max-height:330px;overflow:auto;border:1.5px solid var(--linha)}
+.copy{margin-left:auto;background:none;border:1.5px solid var(--linha);border-radius:99px;font:600 12px Inter;padding:4px 10px;cursor:pointer;color:var(--tinta);text-transform:none;letter-spacing:0}
+.copy:hover{background:var(--amarelo);border-color:var(--amarelo)}
+
+/* decisão */
+.decide{margin-top:18px;padding-top:18px;border-top:1.5px dashed var(--linha)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:700 15px Inter;border-radius:14px;padding:13px 20px;cursor:pointer;border:2px solid var(--tinta);background:var(--branco);color:var(--tinta);display:inline-flex;align-items:center;gap:8px;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.aprovar{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.ajustar{background:var(--branco);border-color:var(--laranja);color:var(--laranja)}
+.btn.ajustar.on{background:var(--laranja);color:#fff}
+.btn[disabled]{opacity:.5;cursor:wait}
+.form{display:none;margin-top:14px;background:#fff6ef;border:1.5px solid #ffd2bd;border-radius:16px;padding:16px}
+.form.on{display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:1.5px solid var(--linha);background:#fff;border-radius:99px;padding:6px 14px;font:600 14px Inter;cursor:pointer}
+.chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+textarea{width:100%;min-height:96px;border-radius:12px;border:1.5px solid var(--linha);padding:12px;font:15px/1.45 Inter;resize:vertical;background:#fff}
+textarea:focus{outline:2px solid var(--azul);border-color:var(--azul)}
+.hint{font-size:13px;color:var(--suave);margin:6px 0 12px}
+.feito{display:none;font-size:14px;margin-top:12px;color:var(--suave)}
+.ep.ok .feito,.ep.aj .feito{display:block}
+.feito b{color:var(--tinta)}
+.feito button{background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+
+/* nome */
+.quem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.quem input{border:1.5px solid var(--linha);border-radius:12px;padding:10px 14px;font:15px Inter;background:var(--branco);min-width:220px}
+
+footer{text-align:center;padding:30px 20px 50px;color:var(--suave);font-size:14px}
+footer .h{font-family:Caveat,cursive;font-size:26px;color:var(--laranja)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .3s;z-index:50;max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr 1fr}
+  .grid .col-leg{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .ep{padding:16px;border-radius:20px}
+  .media{max-width:360px;margin:0 auto}
+  .capa{max-width:240px}
+  .btn{flex:1;justify-content:center}
+  .status .leg{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="blob1"></div><div class="blob2"></div>
+  <div class="wrap">
+    <div class="top">
+      <img src="/petpatty-teste/logo.png" alt="Pet Patty">
+      <div class="tit">
+        <div class="eyebrow">Entrega de conteúdo audiovisual</div>
+        <h1><span>Dica da Patty</span> · 9 episódios</h1>
+        <div class="sub">cuidado real para vidas reais ♡</div>
+      </div>
+    </div>
+    <div class="como">
+      <div class="pill"><b>1.</b> Assista ao vídeo completo</div>
+      <div class="pill"><b>2.</b> Confira a capa e a legenda</div>
+      <div class="pill"><b>3.</b> Aprove ou peça ajuste</div>
+    </div>
+    <div class="quem">
+      <label for="nome" style="font-weight:600;font-size:14px">Seu nome:</label>
+      <input id="nome" placeholder="Ex.: Patty" autocomplete="name">
+    </div>
+  </div>
+</header>
+
+<div class="status">
+  <div class="wrap">
+    <span class="cnt" id="cnt">0 de 9 avaliados</span>
+    <div class="bar"><i class="ok" id="bok"></i><i class="aj" id="baj"></i></div>
+    <span class="leg"><span><span class="dot" style="background:var(--verde)"></span>Aprovado</span><span><span class="dot" style="background:var(--laranja)"></span>Ajuste</span></span>
+    <nav class="nav" id="nav"></nav>
+  </div>
+</div>
+
+<main class="wrap" id="lista"></main>
+
+<footer>
+  <div class="h">Obrigado! ♡</div>
+  Cada aprovação ou pedido de ajuste chega direto para a nossa equipe.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CONFIG = {
+  // Endereço que recebe as notificações (via FormSubmit). Preencha antes de publicar.
+  EMAIL: "silasmerces1@gmail.com",
+  CLIENTE: "Pet Patty",
+  PROJETO: "Dica da Patty · 9 episódios"
+};
+const EPS = [{"n": "01", "titulo": "A primeira hospedagem do seu cachorro", "legenda": "Vai deixar seu cachorro na hospedagem pela primeira vez? 🐶🧳\n\nAntes de tudo, confere o checklist:\n✅ Carteira de vacinação em dia\n✅ Animal saudável, sem nenhuma doença\n✅ Carrapaticida e vermífugo atualizados\n\nAqui na Pet Patty, quem a gente ainda não conhece passa primeiro pela creche. Assim descobrimos com quem ele se adapta melhor: com os outros animais, com as pessoas ou comigo 💛\n\nMande as coisinhas dele etiquetadas com o nome (coleira, comedouro, bebedouro, ração e brinquedos), conte as manias dele e avise se ele toma algum remédio.\n\n⚠️ E atenção: a cachorrinha não deve ir para a hospedagem durante o cio. Saiba quando é o cio dela e avise!\n\nSalve este vídeo para lembrar antes da próxima viagem e mande para quem vai hospedar o pet pela primeira vez 📌\n\n#petpatty #dicadapatty #hospedagempet #hotelparacaes #crechepet #cachorro #tutordepet #cuidadoscomopet", "video": "1oRISjwZdvTirkzmR3xdr1jAgEChKa8CK"}, {"n": "02", "titulo": "Posso deixar meu gato sozinho durante uma viagem?", "legenda": "\"Patty, vou viajar por três dias. Se eu deixar bastante ração e água, meu gato pode ficar sozinho?\" 🐱\n\nA resposta é não! O gato é independente, mas não tanto assim.\n\n👉 Sem ninguém para trocar a areia, ele pode deixar de fazer xixi e cocô, e isso pode causar obstrução\n👉 O estresse de ficar sozinho pode causar cistite\n👉 A ração úmida ou \"chocha\" ele não come, e pode ficar sem comer e sem beber água\n\nSe ele for ficar em casa, precisa de alguém de manhã e à tarde para limpar a areia, brincar e interagir. Ou deixe num hotel de confiança, onde ele já tenha acompanhamento e rotina 💛\n\nMarque aquele amigo que tem gato e vai viajar nas férias 👇\n\n#petpatty #dicadapatty #gato #gatos #tutordegato #saudefelina #viagemcompet #hotelparagatos", "video": "1Zyor15WNOTCZDGEmW42CMwvJk7xacWVb"}, {"n": "03", "titulo": "O problema da ceia de Natal", "legenda": "\"Ah, só um pedacinho não faz mal…\" 🎄🍗\n\nNa ceia, a tia dá um pedacinho, o vovô dá do prato, a criança dá escondido… e ninguém sabe exatamente o que o seu pet comeu. Resultado: dia 25 com o animal passando mal.\n\n🚫 Chocolate é tóxico e pode causar vômito e cocô com sangue\n🚫 Osso do peru ou do pato pode quebrar, perfurar o céu da boca ou causar um problema mais grave se for engolido\n\nEle não precisa ficar trancado num quarto: ele quer participar! Só converse antes com a família 💛\n\nIntoxicação depois das festas é muito comum. Compartilhe este vídeo com a família antes da ceia 🎁\n\n#petpatty #dicadapatty #natalpet #cachorro #gato #intoxicacaoanimal #chocolatefazmal #cuidadoscomopet", "video": "1eSnGt3caq2gwbQT-AyeJoaYJaG1Jkntk"}, {"n": "04", "titulo": "Calmante para os fogos de Ano-Novo", "legenda": "Seu pet tem medo de fogos? 🎆🐶\n\nUma das perguntas mais comuns do fim de ano é sobre remédio. Mas nenhum medicamento faz efeito de um dia para o outro: existem opções homeopáticas, antidepressivos e calmantes, e todos precisam de tempo e de programação com o veterinário.\n\nO que mais ajuda na hora:\n💛 Fique perto dele\n🚶 Passeie antes da festa, para ele gastar energia e ficar mais calmo\n🧒 Não deixe as crianças ficarem mexendo nele\n🎶 Na hora dos fogos, leve-o para um quarto, ligue o ar-condicionado, coloque uma música calma e fique com ele no colo\n\nAmorosidade ajuda muito ✨\n\nSalve para não esquecer no dia 31 e compartilhe com quem tem um pet medroso 📌\n\n#petpatty #dicadapatty #fogosdeartificio #anonovo #cachorromedroso #ansiedadeanimal #bemestaranimal #cuidadoscomopet", "video": "1Yj5L0-q4SZAeZwiGb7SdR2u_mN4GbY0_"}, {"n": "05", "titulo": "O que levar na viagem com o seu cachorro", "legenda": "Vai viajar com seu pet este ano? ✈️🐶\n\nO que você precisa:\n✅ Carteira de vacinação atualizada\n✅ Atestado de viagem (vem comigo que a gente faz!)\n✅ Identificação: uma coleirinha com nome e telefone\n\nNa cabine do avião, cada companhia tem uma regra: hoje a Azul aceita até 10 kg, a Gol até 12 kg e a Latam vai pelo tamanho da caixinha. Mas as regras mudam, então confirme sempre com a companhia aérea!\n\n🌎 Para viagem internacional, são precisos pelo menos 4 meses de preparação, e os documentos têm que estar no nome do proprietário (carteira de vacinação, microchip e atestado antirrábico).\n\nNão deixe para a última hora, combinado? 💛\n\nSalve este post para a próxima viagem 📌\n\n#petpatty #dicadapatty #viagemcompet #viajarcomcachorro #petfriendly #cachorro #tutordepet #documentospet", "video": "1OJ78C03yWBScFlquhWg5F27A02mZC_NS"}, {"n": "06", "titulo": "Planos para a saúde do seu pet em 2027", "legenda": "Já fez sua lista de início de ano? Coloca a saúde do seu pet nela! 📝🐾\n\nNo mês passado, o meu cachorro adoeceu por causa do carrapato e quase não tinha sintomas. Quem notou uma leve tristeza foi a minha mãe.\n\nPor isso, montamos um combo de check-up:\n🩺 Consulta\n🧪 Exames laboratoriais de rotina\n🔎 Ultrassom\n💓 Pressão arterial e eletrocardiograma\n\nE aquela sensação de dever cumprido no começo do ano? É maravilhosa 💛\n\nChame a gente no direct para saber do combo de check-up 📩\n\n#petpatty #dicadapatty #checkuppet #saudeanimal #veterinaria #prevencao #cachorro #gato", "video": "1-06e_DBtF7rFMXAbrK2yQB514bgq5fSl"}, {"n": "07", "titulo": "Seu cachorro bebe água das poças?", "legenda": "Chegou a época das chuvas, e com ela um perigo nos passeios ☔🐶\n\nCom as ruas alagadas e os bueiros cheios, a água volta para a rua, e a gente sabe que tem rato na cidade. A leptospirose é transmitida pela urina do rato.\n\nComo proteger:\n🚫 Não deixe seu cachorro passar pelas poças nem beber a água delas\n🧼 Chegou em casa? Higienize as patinhas\n💉 Mantenha a vacina em dia: a proteção contra a leptospirose está na vacina múltipla\n\nCompartilhe com quem passeia com o cachorro todo dia 💛\n\n#petpatty #dicadapatty #leptospirose #vacinacao #passeiocomcachorro #saudeanimal #cachorro #cuidadoscomopet", "video": "1SKj-ug5xIfyIiUbk0WsGp9AOd-AHhzKI"}, {"n": "08", "titulo": "Como entreter seu cachorro nos dias de chuva", "legenda": "Choveu e não deu para passear? Ele precisa gastar energia mesmo assim! 🌧️🐶\n\n3 brincadeiras para fazer em casa:\n\n1️⃣ Esconde-esconde: esconda um petisco, a pelúcia preferida ou um pouco da ração, e deixe ele achar pelo olfato (num ambiente pequeno, para ele não se dispersar)\n2️⃣ Brinquedos interativos: aqueles em que ele vai batendo e o petisco vai saindo. Ele aprende rapidinho!\n3️⃣ Comandos: senta, dá a pata, deita, fica… e o petisco vem como recompensa\n\nÉ gostoso para eles e para a gente, e ainda fortalece a relação de vocês 💛\n\nQual dessas o seu cachorro mais ama? Conta aqui nos comentários 👇\n\n#petpatty #dicadapatty #brincadeiraspet #enriquecimentoambiental #adestramento #cachorro #diasdechuva #tutordepet", "video": "1aizj0TByDvgfOOQSz2fbwxaZNJTBYfio"}, {"n": "09", "titulo": "As férias acabaram. E agora?", "legenda": "As férias são maravilhosas: a gente tem mais tempo com os nossos animais, e eles amam ☀️🐶\n\nO problema é a volta da rotina: trabalho, estudo, levar as crianças… Sai todo mundo de casa, e eles começam a ficar mais sozinhos. Podem até entrar em depressão.\n\nComo fazer essa transição:\n🏡 Na creche da Pet Patty, ele passeia, tem companhia e come direitinho. Não precisa ser todos os dias: só um período, até ele se acostumar de novo com a rotina\n⏳ Em casa, comece a fazer curtos períodos em que ele fica sem vocês, até dormindo sozinho\n\nAssim ele se acostuma aos poucos com a volta das férias 💛\n\nQuer saber mais da nossa creche? Chama no direct 📩\n\n#petpatty #dicadapatty #crechepet #daycarepet #ansiedadedeseparacao #cachorro #rotinapet #bemestaranimal", "video": "1YzVKRCJAfMN22jJEiHtDkMRD61XlOPYU"}];
+const CAPAS = ["1ELjFR1xYySbdf3nkzNlkRx-vi2FCMlWu", "1oy1EakgF5ZbwlrtlO3KWJ5o13aQ5futW", "1PMLsrBNx7RJoiXpxZ_eZWPtn-tZBNAPv", "1HWzcc9DQvFF-U0yQRQAJjYiGaJuht9bP", "18sv8z-VufejRQguYKkiGFmnVxJ0cjfI6", "1fRNH7Ikgmf5XYaYqduqKtQqFMlvWj05h", "1xGtnfbSZz6jnpCeLjieKjbN4r2pLsm5q", "1R-OqVYIADMDvZghkBouPxH5S-VDVHkkZ", "1l4I_Zljja8CZ4li5pxx4Y5ahO5Vagt8t"];
+const thumb = (id,w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+
+const KEY = "entrega-petpatty-v1";
+const LS = (()=>{ try{ const s=window.localStorage; s.setItem("_t","1"); s.removeItem("_t"); return s; }catch{ const m={}; return {getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}; } })();
+const estado = JSON.parse(LS.getItem(KEY) || "{}");
+const salvar = () => LS.setItem(KEY, JSON.stringify(estado));
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const nome = $("#nome");
+nome.value = LS.getItem(KEY+"-nome") || "";
+nome.addEventListener("input", () => LS.setItem(KEY+"-nome", nome.value));
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),3200); }
+
+function card(ep, i){
+  const n = String(i+1).padStart(2,"0");
+  const capa = thumb(CAPAS[i], 900), capaG = `https://drive.google.com/file/d/${CAPAS[i]}/view`;
+  const el = document.createElement("section");
+  el.className = "ep"; el.id = "ep"+n;
+  el.innerHTML = `
+    <div class="ephead">
+      <span class="num">EP. ${n}</span>
+      <h2>${esc(ep.titulo)}</h2>
+      <span class="tag t-ok">✓ Aprovado</span><span class="tag t-aj">✎ Ajuste pedido</span>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="lbl">▶ Vídeo completo</div>
+        <div class="media">
+          <button class="poster" aria-label="Assistir ao episódio ${n}">
+            <img src="${capa}" alt="" loading="lazy">
+            <span class="play"><span><svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#1B1B1B"/></svg></span></span>
+            <small>Toque para assistir</small>
+          </button>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">🖼 Capa</div>
+        <a class="capa" href="${capaG}" target="_blank" rel="noopener"><img src="${capa}" alt="Capa do episódio ${n}" loading="lazy"></a>
+        <a class="dl" href="${capaG}" target="_blank" rel="noopener">Ver capa em tamanho maior ↗</a>
+      </div>
+      <div class="col-leg">
+        <div class="lbl">✎ Legenda <button class="copy">Copiar</button></div>
+        <div class="legenda">${esc(ep.legenda)}</div>
+      </div>
+    </div>
+    <div class="decide">
+      <div class="btns">
+        <button class="btn aprovar">✓ Aprovar vídeo e capa</button>
+        <button class="btn ajustar">✎ Pedir ajuste</button>
+      </div>
+      <div class="form">
+        <div style="font-weight:700">O que precisa de ajuste?</div>
+        <div class="chips">
+          <button class="chip" data-v="Vídeo">Vídeo</button>
+          <button class="chip" data-v="Capa">Capa</button>
+          <button class="chip" data-v="Legenda">Legenda</button>
+        </div>
+        <textarea placeholder="Conte o que você gostaria de mudar. Se for no vídeo, diga o minuto (ex.: 0:42 trocar a palavra…)"></textarea>
+        <div class="hint">Seu comentário vai direto para a equipe.</div>
+        <button class="btn ajustar on enviar">Enviar pedido de ajuste</button>
+      </div>
+      <div class="feito"></div>
+    </div>`;
+
+  // vídeo: carrega o player só ao clicar
+  $(".poster", el).onclick = () => {
+    $(".media", el).innerHTML = `<iframe src="https://drive.google.com/file/d/${ep.video}/preview" allow="autoplay; fullscreen" allowfullscreen title="Episódio ${n}"></iframe>`;
+  };
+  $(".copy", el).onclick = async (e) => {
+    try{ await navigator.clipboard.writeText(ep.legenda); e.target.textContent="Copiada ✓"; setTimeout(()=>e.target.textContent="Copiar",1800);}catch{ toast("Não deu para copiar automaticamente"); }
+  };
+  const form = $(".form", el), ajBtn = $(".btn.ajustar", el);
+  ajBtn.onclick = () => { form.classList.toggle("on"); ajBtn.classList.toggle("on"); if(form.classList.contains("on")) $("textarea",form).focus(); };
+  el.querySelectorAll(".chip").forEach(c => c.onclick = () => c.classList.toggle("on"));
+
+  $(".btn.aprovar", el).onclick = (e) => decidir(i, "aprovado", "", [], e.currentTarget);
+  $(".enviar", el).onclick = (e) => {
+    const txt = $("textarea", form).value.trim();
+    const itens = [...el.querySelectorAll(".chip.on")].map(c=>c.dataset.v);
+    if(!txt){ toast("Escreva o que precisa ajustar 🙂"); $("textarea",form).focus(); return; }
+    decidir(i, "ajuste", txt, itens, e.currentTarget);
+  };
+  return el;
+}
+
+async function decidir(i, tipo, comentario, itens, btn){
+  const ep = EPS[i], n = String(i+1).padStart(2,"0");
+  const quem = nome.value.trim() || "Cliente";
+  btn.disabled = true;
+  const assunto = tipo==="aprovado"
+    ? `✅ ${CONFIG.CLIENTE} aprovou o EP. ${n}`
+    : `✏️ ${CONFIG.CLIENTE} pediu ajuste no EP. ${n}`;
+  const dados = {
+    _subject: assunto,
+    _template: "table",
+    _captcha: "false",
+    Cliente: CONFIG.CLIENTE,
+    Projeto: CONFIG.PROJETO,
+    Episódio: `EP. ${n} · ${ep.titulo}`,
+    Decisão: tipo==="aprovado" ? "APROVADO (vídeo e capa)" : "PEDIU AJUSTE",
+    "Ajustar em": itens.join(", ") || (tipo==="ajuste" ? "Não especificado" : "—"),
+    Comentário: comentario || "—",
+    "Enviado por": quem,
+    Quando: new Date().toLocaleString("pt-BR"),
+    Página: location.href.split("#")[0] + "#ep" + n
+  };
+  let ok = true;
+  try{
+    const r = await fetch(`https://formsubmit.co/ajax/${CONFIG.EMAIL}`, {
+      method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(dados)
+    });
+    ok = r.ok;
+  }catch{ ok = false; }
+  btn.disabled = false;
+  if(!ok){ toast("Não conseguimos enviar agora. Tente de novo em instantes."); return; }
+  estado[i] = { tipo, comentario, itens, quando: dados.Quando };
+  salvar(); pintar();
+  toast(tipo==="aprovado" ? `EP. ${n} aprovado! Obrigado ♡` : `Pedido de ajuste do EP. ${n} enviado ✓`);
+  const prox = EPS.findIndex((_,k)=>!estado[k]);
+  if(prox>=0 && tipo==="aprovado") setTimeout(()=>document.getElementById("ep"+String(prox+1).padStart(2,"0")).scrollIntoView({behavior:"smooth"}),700);
+}
+
+function pintar(){
+  let ok=0, aj=0;
+  EPS.forEach((_,i)=>{
+    const n = String(i+1).padStart(2,"0");
+    const el = document.getElementById("ep"+n), s = estado[i];
+    const a = document.querySelector(`#nav a[href="#ep${n}"]`);
+    el.classList.remove("ok","aj"); a.classList.remove("ok","aj");
+    const feito = $(".feito", el);
+    if(s){
+      const c = s.tipo==="aprovado"?"ok":"aj"; el.classList.add(c); a.classList.add(c);
+      s.tipo==="aprovado"?ok++:aj++;
+      feito.innerHTML = s.tipo==="aprovado"
+        ? `Você aprovou em <b>${esc(s.quando)}</b>. <button>Mudar resposta</button>`
+        : `Ajuste enviado em <b>${esc(s.quando)}</b>${s.itens.length?` (${esc(s.itens.join(", "))})`:""}: “${esc(s.comentario)}” <button>Enviar outro comentário</button>`;
+      $("button", feito).onclick = () => { delete estado[i]; salvar(); pintar(); };
+      $(".btns", el).style.display = "none"; $(".form", el).classList.remove("on");
+    } else {
+      $(".btns", el).style.display = "";
+      const ab = $(".btn.ajustar", el); ab.classList.remove("on");
+    }
+  });
+  const t = EPS.length;
+  $("#cnt").textContent = `${ok+aj} de ${t} avaliados`;
+  $("#bok").style.width = (ok/t*100)+"%"; $("#baj").style.width = (aj/t*100)+"%";
+}
+
+const lista = $("#lista"), nav = $("#nav");
+EPS.forEach((ep,i)=>{
+  lista.appendChild(card(ep,i));
+  const n = String(i+1).padStart(2,"0");
+  nav.insertAdjacentHTML("beforeend", `<a href="#ep${n}" title="${esc(ep.titulo)}">${i+1}</a>`);
+});
+pintar();
+</script>
+</body>
+</html>
