@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Entrega de conteúdo | Pet Patty</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/standard/pet-patty/style.css">
+  <script type="module" src="/standard/pet-patty/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="wrap top-inner">
+    <span class="signature">NORTHE</span>
+    <span class="top-label">Entrega de conteúdo</span>
+  </div></header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Dica da Patty</p>
+        <h1 id="page-title">Entrega de conteúdo</h1>
+        <p>Assista aos vídeos, confira as legendas e revise as capas.</p>
+      </div>
+      <div class="brand-mark"><img id="logo" alt="Pet Patty" width="337" height="238" hidden></div>
+    </section>
+
+    <p id="startup" class="startup" role="status">Carregando a entrega…</p>
+
+    <section id="delivery" class="delivery" aria-label="Revisão da entrega" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <h2>Vídeos</h2>
+          <span id="count" aria-live="polite"></span>
+          <progress id="progress" value="0" max="9" aria-label="Capas revisadas"></progress>
+        </div>
+        <nav id="episodes" class="episode-list" aria-label="Episódios"></nav>
+      </aside>
+
+      <article class="panel" aria-labelledby="episode-title">
+        <div class="panel-header">
+          <div><p id="episode-number" class="eyebrow"></p><h2 id="episode-title"></h2></div>
+          <span id="badge" class="badge">Pendente</span>
+        </div>
+        <div class="media-grid">
+          <section aria-labelledby="video-label">
+            <h3 id="video-label">Vídeo completo</h3>
+            <div id="player" class="media">
+              <button id="play" class="poster" type="button">
+                <img id="poster" alt="">
+                <span class="play-icon" aria-hidden="true"></span><span class="sr-only">Reproduzir vídeo completo</span>
+              </button>
+            </div>
+            <a id="external-video" class="quiet-link" target="_blank" rel="noopener noreferrer">Abrir no Drive</a>
+          </section>
+          <section aria-labelledby="cover-label">
+            <h3 id="cover-label">Capa</h3>
+            <button id="open-cover" class="media cover" type="button"><img id="cover" alt=""><span class="zoom-label">Ampliar</span></button>
+          </section>
+        </div>
+        <details id="caption" class="caption">
+          <summary>Legenda do Instagram</summary>
+          <p id="caption-text"></p>
+          <button id="copy" type="button" class="button secondary">Copiar legenda</button>
+        </details>
+        <section class="decision" aria-labelledby="review-title">
+          <h3 id="review-title">Revisão da capa</h3>
+          <div class="actions">
+            <button id="approve" class="button primary" type="button">Aprovar capa</button>
+            <button id="request" class="button secondary" type="button" aria-expanded="false" aria-controls="form">Pedir ajuste</button>
+          </div>
+          <form id="form" hidden>
+            <label for="comment">O que precisa mudar?</label>
+            <textarea id="comment" name="comment" rows="3" maxlength="2000" required></textarea>
+            <div class="actions">
+              <button id="send" class="button primary" type="submit">Enviar pedido de ajuste</button>
+              <button id="cancel" class="button plain" type="button">Cancelar</button>
+            </div>
+          </form>
+          <p id="feedback" class="feedback"></p>
+          <p id="notice" class="notice" role="status"></p>
+        </section>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap footer">Produzido pela <strong>NORTHE</strong></footer>
+
+  <dialog id="zoom" aria-label="Capa em tamanho ampliado">
+    <button id="close-cover" class="button secondary" type="button" autofocus>Fechar</button>
+    <img id="large-cover" alt="">
+  </dialog>
+</body>
+</html>
