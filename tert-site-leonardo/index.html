@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Intensivo TJ-SP · Apresentação Northe</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#171715;font:17px/1.55 system-ui,sans-serif}main{max-width:520px;margin:18vh auto;padding:24px}small{font:700 11px monospace;letter-spacing:.12em}h1{font-size:36px;line-height:1.12}iframe{position:fixed;inset:0;border:0;width:100%;height:100%;background:#f5f1e8}p{color:#57534b}</style></head><body><main><small>MADE BY NORTHE</small><h1>Apresentação do Intensivo TJ-SP</h1><p id="message" role="status">Use o link completo de apresentação que a Northe compartilhou com você.</p></main>
+<script>
+(async function(){
+ const message=document.getElementById('message');
+ const encoded=new URLSearchParams(location.hash.slice(1)).get('ver');
+ if(!encoded)return;
+ try{
+  message.textContent='Abrindo a apresentação…';
+  const raw=Uint8Array.from(atob(encoded.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  const base=new URL(location.href);base.hash='';base.search='';base.pathname=base.pathname.replace(/\/index\.html$|\/$/,'')+'/';
+  const res=await fetch(new URL('apresentacao.bin',base),{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!res.ok)throw new Error('download');
+  const bytes=new Uint8Array(await res.arrayBuffer());
+  const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+  const frame=document.createElement('iframe');frame.title='Prévia do site Resumo Desenhado';frame.src=URL.createObjectURL(new Blob([html],{type:'text/html;charset=UTF-8'}));document.querySelector('main').replaceWith(frame);
+ }catch{message.textContent='Não foi possível abrir a prévia. Confira se o link está completo e tente novamente.';}
+})();
+</script></body></html>
