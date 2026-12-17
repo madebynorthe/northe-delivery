@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/bebeabanatal/:path*",
+      "destination": "https://bebeabanatal.vercel.app/bebeabanatal/:path*"
+    },
+    {
       "source": "/abc/:album/",
       "destination": "https://project-jq9vf.vercel.app/api/index?album=:album&kind=page"
     },
@@ -11,6 +15,13 @@
     {
       "source": "/petpatty-teste/v/:id(1oRISjwZdvTirkzmR3xdr1jAgEChKa8CK|1Zyor15WNOTCZDGEmW42CMwvJk7xacWVb|1eSnGt3caq2gwbQT-AyeJoaYJaG1Jkntk|1Yj5L0-q4SZAeZwiGb7SdR2u_mN4GbY0_|1OJ78C03yWBScFlquhWg5F27A02mZC_NS|1-06e_DBtF7rFMXAbrK2yQB514bgq5fSl|1SKj-ug5xIfyIiUbk0WsGp9AOd-AHhzKI|1aizj0TByDvgfOOQSz2fbwxaZNJTBYfio|1YzVKRCJAfMN22jJEiHtDkMRD61XlOPYU)",
       "destination": "https://drive.usercontent.google.com/download?id=:id&export=download&confirm=t"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/bebeabanatal",
+      "destination": "/bebeabanatal/",
+      "permanent": false
     }
   ]
 }
