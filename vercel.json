@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/bebeabanatal/",
+      "destination": "https://bebeabanatal.vercel.app/bebeabanatal/index.html"
+    },
+    {
       "source": "/bebeabanatal/:path*",
       "destination": "https://bebeabanatal.vercel.app/bebeabanatal/:path*"
     },
